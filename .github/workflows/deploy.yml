@@ -27,7 +27,10 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          # "3.3", not a pinned patch: newer runner images only build the latest
+          # patch of each series, and a pinned 3.3.5 now 404s (setup-ruby fails
+          # in ~9s before the build even starts).
+          ruby-version: "3.3"
           bundler-cache: true
 
       - name: Setup Python 🐍
